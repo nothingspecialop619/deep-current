@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    background-color: #04131a;
+    color: #e6f2f2;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+}
+
+.dc-glass {
+  background: linear-gradient(180deg, rgba(8, 36, 48, 0.78) 0%, rgba(4, 19, 26, 0.86) 100%);
+  border: 1px solid rgba(38, 217, 198, 0.28);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(230, 242, 242, 0.08);
+}
+
+.dc-brass-btn {
+  background: linear-gradient(180deg, #f2a65a 0%, #c97b32 100%);
+  color: #04131a;
+  font-weight: 700;
+  border: 1px solid rgba(255, 240, 214, 0.55);
+  box-shadow: 0 8px 24px rgba(242, 166, 90, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.dc-brass-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.dc-brass-btn:active {
+  transform: scale(0.97);
+}
+
+.dc-ghost-btn {
+  background: rgba(8, 36, 48, 0.65);
+  border: 1px solid rgba(230, 242, 242, 0.24);
+  color: #e6f2f2;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.dc-ghost-btn:hover {
+  border-color: rgba(38, 217, 198, 0.65);
+  background: rgba(15, 59, 74, 0.78);
+}
+
+.dc-viewport-vignette {
+  background: radial-gradient(circle at center, transparent 58%, rgba(2, 10, 14, 0.55) 86%, rgba(2, 8, 12, 0.85) 100%);
+}

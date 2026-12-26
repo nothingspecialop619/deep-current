@@ -1,0 +1,392 @@
+export type PredatorArchetype = 'angler' | 'stalker' | 'wyrm' | 'medusa' | 'choir';
+
+export interface SectorSpec {
+  id: number;
+  code: string;
+  name: string;
+  depthStart: number;
+  depthFloor: number;
+  /** RGB hex strings for atmospheric gradient & Three.js fog */
+  waterTop: string;
+  waterBottom: string;
+  fogColor: string;
+  fogDensity: number;
+  causticStrength: number;
+  biomeNote: string;
+  arenaRadius: number;
+  targetBlackBoxes: number;
+  targetSamples: number;
+  targetRelays: number;
+  hazardVents: number;
+  hazardMines: number;
+  kelpCount: number;
+  salvageBonus: number;
+  predatorName: string;
+  predatorArchetype: PredatorArchetype;
+  predatorCount: number;
+  predatorSpeed: number;
+  predatorColor: string;
+  logTitle: string;
+  logSpeaker: string;
+  logTimestamp: string;
+  logBody: string;
+  missionBrief: string;
+}
+
+export interface EndingSpec {
+  id: 'broadcast' | 'seal' | 'descend';
+  title: string;
+  subtitle: string;
+  summary: string;
+}
+
+export const ENDINGS: EndingSpec[] = [
+  {
+    id: 'broadcast',
+    title: 'The Signal Reaches Shore',
+    subtitle: 'Ending I — Open Frequency',
+    summary:
+      'You route the Hadal Choir through ORPHEUS straight to every maritime hydrophone on Earth. Within hours, ships across three oceans stop their engines to listen. What answered from below sounded unmistakably like a greeting — and every nation now scrambles to build a deeper door.',
+  },
+  {
+    id: 'seal',
+    title: 'Silence Restored',
+    subtitle: 'Ending II — The Iron Covenant',
+    summary:
+      'You trigger Vance’s dead-man charges across the faultline. The basalt vault collapses under four hundred atmospheres, trapping the Choir — and the truth of Crew 07 — beneath a century of silt. Surface crews celebrate a clean salvage report. Only your hydrophone still catches a faint lullaby at midnight.',
+  },
+  {
+    id: 'descend',
+    title: 'Below the Charted Edge',
+    subtitle: 'Ending III — Uncharted Current',
+    summary:
+      'You cut the extraction tether, switch off active sonar, and pilot the bathyscaphe into the glowing fissure itself. As hull pressure gauges pass zero into impossible numbers, the creaking stops. For the first time since Station Hadal-07 went dark, the ocean feels completely calm.',
+  },
+];
+
+export const SECTORS: SectorSpec[] = [
+  {
+    id: 1,
+    code: 'S-01',
+    name: 'Kelp Shelf',
+    depthStart: 40,
+    depthFloor: 110,
+    waterTop: '#0B4F5C',
+    waterBottom: '#062630',
+    fogColor: '#0A3E4A',
+    fogDensity: 0.017,
+    causticStrength: 1.0,
+    biomeNote: 'Sun-dappled kelp forest & shallow relay debris',
+    arenaRadius: 62,
+    targetBlackBoxes: 1,
+    targetSamples: 2,
+    targetRelays: 1,
+    hazardVents: 2,
+    hazardMines: 2,
+    kelpCount: 44,
+    salvageBonus: 120,
+    predatorName: 'Pale Lantern Angler',
+    predatorArchetype: 'angler',
+    predatorCount: 1,
+    predatorSpeed: 5.4,
+    predatorColor: '#6CF2D5',
+    logTitle: 'Tape 01 — Last Surface Check-In',
+    logSpeaker: 'Dr. Imani Okafor (Chief Hydrophone)',
+    logTimestamp: 'DAY 14 • 06:18 UTC',
+    logBody:
+      'If anyone recovers this pod, check Relay One before you believe Director Vance’s cable. The tether didn’t snap in the storm. Something below us pulsed on 19 hertz and the winch reversed itself.',
+    missionBrief: 'Recover 1 Black Box, harvest 2 Bio-Samples, activate 1 Relay, then dock at the beacon.',
+  },
+  {
+    id: 2,
+    code: 'S-02',
+    name: 'Sunken Breakwater',
+    depthStart: 120,
+    depthFloor: 240,
+    waterTop: '#0A3F52',
+    waterBottom: '#051F2A',
+    fogColor: '#083140',
+    fogDensity: 0.02,
+    causticStrength: 0.72,
+    biomeNote: 'Collapsed research barge & silt canyons',
+    arenaRadius: 68,
+    targetBlackBoxes: 2,
+    targetSamples: 2,
+    targetRelays: 1,
+    hazardVents: 3,
+    hazardMines: 4,
+    kelpCount: 28,
+    salvageBonus: 155,
+    predatorName: 'Barge-Shade Angler',
+    predatorArchetype: 'angler',
+    predatorCount: 2,
+    predatorSpeed: 6.2,
+    predatorColor: '#7FFFD4',
+    logTitle: 'Tape 02 — Floodlight Anomaly',
+    logSpeaker: 'Engineer Tomas Reyes',
+    logTimestamp: 'DAY 17 • 22:04 UTC',
+    logBody:
+      'Every time we kill the deck lamps, the silhouettes stop circling the hull. Whoever painted our bright amber hulls for search-and-rescue never met what watches the light cone.',
+    missionBrief: 'Use [F] Low Beams & [C] Silent Running near hunters while tagging 2 Black Boxes.',
+  },
+  {
+    id: 3,
+    code: 'S-03',
+    name: 'Echo Ravine',
+    depthStart: 280,
+    depthFloor: 480,
+    waterTop: '#082E42',
+    waterBottom: '#031521',
+    fogColor: '#062435',
+    fogDensity: 0.023,
+    causticStrength: 0.45,
+    biomeNote: 'Narrow basalt walls where sonar rings reverberate',
+    arenaRadius: 72,
+    targetBlackBoxes: 2,
+    targetSamples: 3,
+    targetRelays: 1,
+    hazardVents: 4,
+    hazardMines: 4,
+    kelpCount: 16,
+    salvageBonus: 195,
+    predatorName: 'Blind Echo Stalker',
+    predatorArchetype: 'stalker',
+    predatorCount: 1,
+    predatorSpeed: 8.6,
+    predatorColor: '#FF8FA3',
+    logTitle: 'Tape 03 — Don’t Ping Twice',
+    logSpeaker: 'Dr. Imani Okafor',
+    logTimestamp: 'DAY 19 • 11:42 UTC',
+    logBody:
+      'Stop using active sonar in this canyon! The Stalker has no eyes at all. It only wakes when our ring echoes off the basalt. Ping once, memorize the bearing, drift dark.',
+    missionBrief: 'Stalker hunts active sonar [R]! Ping sparingly and bring flare decoys [T].',
+  },
+  {
+    id: 4,
+    code: 'S-04',
+    name: 'Coral Graveyard',
+    depthStart: 500,
+    depthFloor: 780,
+    waterTop: '#0E2D40',
+    waterBottom: '#05121D',
+    fogColor: '#0A2232',
+    fogDensity: 0.025,
+    causticStrength: 0.25,
+    biomeNote: 'Bleached limestone spires & drifting voltaic blooms',
+    arenaRadius: 76,
+    targetBlackBoxes: 2,
+    targetSamples: 3,
+    targetRelays: 2,
+    hazardVents: 4,
+    hazardMines: 6,
+    kelpCount: 10,
+    salvageBonus: 240,
+    predatorName: 'Voltaic Medusa',
+    predatorArchetype: 'medusa',
+    predatorCount: 2,
+    predatorSpeed: 5.0,
+    predatorColor: '#C084FC',
+    logTitle: 'Tape 04 — Vance’s Second Order',
+    logSpeaker: 'Director Martin Vance (Recorded)',
+    logTimestamp: 'DAY 22 • 03:11 UTC',
+    logBody:
+      'If Station Seven loses discipline, initiate Protocol Glass. No recordings leave the trench. The board funded minerals — not a theology lesson beneath three kilometers of water.',
+    missionBrief: 'Avoid pulsing Voltaic Medusa shock rings and activate 2 Thermal Relays.',
+  },
+  {
+    id: 5,
+    code: 'S-05',
+    name: 'Brine Caldera',
+    depthStart: 820,
+    depthFloor: 1180,
+    waterTop: '#162938',
+    waterBottom: '#060F17',
+    fogColor: '#10202C',
+    fogDensity: 0.027,
+    causticStrength: 0.14,
+    biomeNote: 'Superheated black-smoker chimneys & sulfur haze',
+    arenaRadius: 80,
+    targetBlackBoxes: 2,
+    targetSamples: 4,
+    targetRelays: 2,
+    hazardVents: 7,
+    hazardMines: 5,
+    kelpCount: 6,
+    salvageBonus: 290,
+    predatorName: 'Cinder Trench Wyrm',
+    predatorArchetype: 'wyrm',
+    predatorCount: 1,
+    predatorSpeed: 7.4,
+    predatorColor: '#F2A65A',
+    logTitle: 'Tape 05 — The Map That Changed',
+    logSpeaker: 'Navigator H. Lindholm',
+    logTimestamp: 'DAY 25 • 19:50 UTC',
+    logBody:
+      'I swear these chimneys shifted forty meters east since Tuesday. The wyrm isn’t defending a nest — it’s patrolling the perimeter of a geometric ring Vance erased from our charts.',
+    missionBrief: 'Dodge erupting thermal vents and slip past the circling Cinder Wyrm.',
+  },
+  {
+    id: 6,
+    code: 'S-06',
+    name: 'Wreckage Basin',
+    depthStart: 1220,
+    depthFloor: 1620,
+    waterTop: '#0B2335',
+    waterBottom: '#030B14',
+    fogColor: '#081A28',
+    fogDensity: 0.029,
+    causticStrength: 0.06,
+    biomeNote: 'Graveyard of earlier silent expeditions before Hadal-07',
+    arenaRadius: 82,
+    targetBlackBoxes: 3,
+    targetSamples: 3,
+    targetRelays: 2,
+    hazardVents: 5,
+    hazardMines: 7,
+    kelpCount: 0,
+    salvageBonus: 345,
+    predatorName: 'Dreadnought Stalker',
+    predatorArchetype: 'stalker',
+    predatorCount: 2,
+    predatorSpeed: 9.0,
+    predatorColor: '#FF5A5F',
+    logTitle: 'Tape 06 — We Weren’t the First',
+    logSpeaker: 'ORPHEUS (AI Buoy Log)',
+    logTimestamp: 'DAY 28 • 00:07 UTC',
+    logBody:
+      'CROSS-REFERENCE COMPLETE. Hull serials recovered at 1,410m match vessels decommissioned in 1998, 2009, and 2019. Official reports listed all three as “storm losses.”',
+    missionBrief: 'Two acoustic Stalkers sweep this basin. Chain Flare decoys [T] to break locks.',
+  },
+  {
+    id: 7,
+    code: 'S-07',
+    name: 'Abyssal Spire',
+    depthStart: 1680,
+    depthFloor: 2150,
+    waterTop: '#0D1E36',
+    waterBottom: '#040814',
+    fogColor: '#091628',
+    fogDensity: 0.031,
+    causticStrength: 0.02,
+    biomeNote: 'Towering obsidian vents under crushing pressure',
+    arenaRadius: 84,
+    targetBlackBoxes: 3,
+    targetSamples: 4,
+    targetRelays: 2,
+    hazardVents: 7,
+    hazardMines: 7,
+    kelpCount: 0,
+    salvageBonus: 405,
+    predatorName: 'Tempest Medusa',
+    predatorArchetype: 'medusa',
+    predatorCount: 3,
+    predatorSpeed: 5.8,
+    predatorColor: '#A78BFA',
+    logTitle: 'Tape 07 — The Harmonic Pattern',
+    logSpeaker: 'Dr. Imani Okafor',
+    logTimestamp: 'DAY 30 • 14:22 UTC',
+    logBody:
+      'ORPHEUS decoded the 19-hertz drone. It isn’t random geothermal venting. It mirrors our own distress ping back at us in perfect fifths — wait, it’s counting our crew pulses.',
+    missionBrief: 'Pressure climbs fast — upgrade Hull & O₂ before tackling triple Medusae.',
+  },
+  {
+    id: 8,
+    code: 'S-08',
+    name: 'Glass Shelf',
+    depthStart: 2220,
+    depthFloor: 2740,
+    waterTop: '#09222F',
+    waterBottom: '#020A10',
+    fogColor: '#061821',
+    fogDensity: 0.033,
+    causticStrength: 0.01,
+    biomeNote: 'Translucent salt domes reflecting endless sonar ghosts',
+    arenaRadius: 86,
+    targetBlackBoxes: 3,
+    targetSamples: 4,
+    targetRelays: 3,
+    hazardVents: 6,
+    hazardMines: 8,
+    kelpCount: 0,
+    salvageBonus: 470,
+    predatorName: 'Obsidian Wyrm',
+    predatorArchetype: 'wyrm',
+    predatorCount: 2,
+    predatorSpeed: 8.2,
+    predatorColor: '#38BDF8',
+    logTitle: 'Tape 08 — Crew 07’s Choice',
+    logSpeaker: 'Engineer Tomas Reyes',
+    logTimestamp: 'DAY 32 • 09:05 UTC',
+    logBody:
+      'Imani refused to arm the charges. Vance locked the ballast bay from topside. When the oxygen dropped to 11%, we realized the beacon wasn’t a rescue call — it was an invitation.',
+    missionBrief: 'Twin Obsidian Wyrms guard 3 deep Thermal Relays across the Glass Shelf.',
+  },
+  {
+    id: 9,
+    code: 'S-09',
+    name: 'Hadal Threshold',
+    depthStart: 2800,
+    depthFloor: 3320,
+    waterTop: '#181A33',
+    waterBottom: '#04050D',
+    fogColor: '#101224',
+    fogDensity: 0.035,
+    causticStrength: 0.0,
+    biomeNote: 'Bioluminescent vein fissures descending toward the Vault',
+    arenaRadius: 88,
+    targetBlackBoxes: 3,
+    targetSamples: 5,
+    targetRelays: 3,
+    hazardVents: 8,
+    hazardMines: 9,
+    kelpCount: 0,
+    salvageBonus: 550,
+    predatorName: 'Abyssal Choir Herald',
+    predatorArchetype: 'stalker',
+    predatorCount: 2,
+    predatorSpeed: 9.8,
+    predatorColor: '#FDE047',
+    logTitle: 'Tape 09 — Open the Hatch?',
+    logSpeaker: 'Dr. Imani Okafor',
+    logTimestamp: 'DAY 34 • 23:59 UTC',
+    logBody:
+      'Mara — if you’re listening, I know Vance sent you after us. Don’t trust his extraction wire. When you reach the Vault, listen with lights off. You’ll know which switch is true.',
+    missionBrief: 'Last approach before the Vault. Mix Silent Running, Flare decoys & precision Sonar.',
+  },
+  {
+    id: 10,
+    code: 'S-10',
+    name: 'The Hadal Vault',
+    depthStart: 3360,
+    depthFloor: 3800,
+    waterTop: '#0F2A30',
+    waterBottom: '#02080A',
+    fogColor: '#0A1E24',
+    fogDensity: 0.03,
+    causticStrength: 0.0,
+    biomeNote: 'The singing fissure — home of the Resonance Choir',
+    arenaRadius: 92,
+    targetBlackBoxes: 3,
+    targetSamples: 4,
+    targetRelays: 3,
+    hazardVents: 8,
+    hazardMines: 8,
+    kelpCount: 0,
+    salvageBonus: 800,
+    predatorName: 'The Resonance Choir',
+    predatorArchetype: 'choir',
+    predatorCount: 1,
+    predatorSpeed: 9.4,
+    predatorColor: '#26D9C6',
+    logTitle: 'Tape 10 — Final Transmission',
+    logSpeaker: 'ORPHEUS & Dr. Okafor',
+    logTimestamp: 'SIGNAL LIVE • 3,800m',
+    logBody:
+      'Every relay is singing in phase. Three protocols stand unlocked at the extraction console: Broadcast the truth to humanity, seal the faultline forever, or cut the wire and descend.',
+    missionBrief: 'Awaken all Vault nodes while surviving the Choir, then choose humanity’s fate.',
+  },
+];
+
+export function getSector(id: number): SectorSpec {
+  return SECTORS.find((s) => s.id === id) ?? SECTORS[0];
+}
