@@ -629,6 +629,7 @@ export class OceanEngine {
   private handleKeyDown = (e: KeyboardEvent): void => {
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
     this.keys.add(e.code);
+    if (e.repeat) return;
     if (e.code === 'KeyW' || e.code === 'KeyR') this.triggerSonar();
     else if (e.code === 'KeyA' || e.code === 'KeyC') this.toggleSilent();
     else if (e.code === 'KeyS' || e.code === 'KeyF') this.toggleLights();

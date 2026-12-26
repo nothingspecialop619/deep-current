@@ -151,6 +151,9 @@ export const CockpitHud: React.FC<Props> = ({
               <span className="text-ivory/70">NOISE {hud.noise}dB</span>
               <span className="text-brass font-bold">DEPTH {hud.depth}M</span>
             </div>
+            <div className="text-[9px] text-ivory/50 pt-0.5">
+              ↑↓←→ Move/Steer • Space/Shift Up/Dn
+            </div>
           </div>
 
           {/* Mobile Touch Thrust Cluster */}
