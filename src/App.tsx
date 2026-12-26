@@ -222,7 +222,7 @@ export function App() {
               </div>
             ) : (
               <p className="font-log italic text-sm text-ivory/80">
-                Your hull upgrades &amp; previous logs stay intact. Ping sparingly and drop Flare Decoys [T] to break predator locks.
+                Your hull upgrades &amp; previous logs stay intact. Ping sparingly and drop Flare Decoys [D] to break predator locks.
               </p>
             )}
             <div className="flex flex-wrap justify-center gap-3 pt-2">

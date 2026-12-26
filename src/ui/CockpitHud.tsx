@@ -185,7 +185,7 @@ export const CockpitHud: React.FC<Props> = ({
           </div>
         </div>
 
-        {/* Right: Tactical Instruments + 360° Sonar Dial */}
+        {/* Right: Tactical [W/A/S/D] Instruments + 360° Sonar Dial */}
         <div className="flex items-end gap-3">
           <div className="pointer-events-auto grid grid-cols-2 gap-1.5">
             <button
@@ -195,7 +195,7 @@ export const CockpitHud: React.FC<Props> = ({
               className="dc-ghost-btn rounded-xl px-3 py-2 text-[10px] font-bold flex items-center gap-1.5 disabled:opacity-45"
               aria-label="Active Sonar Ping"
             >
-              <Radio className="w-3.5 h-3.5 text-sonar" /> PING [R]
+              <Radio className="w-3.5 h-3.5 text-sonar" /> PING [W]
             </button>
             <button
               type="button"
@@ -205,7 +205,7 @@ export const CockpitHud: React.FC<Props> = ({
               }`}
               aria-label="Toggle Silent Running"
             >
-              <VolumeX className="w-3.5 h-3.5" /> SILENT [C]
+              <VolumeX className="w-3.5 h-3.5" /> SILENT [A]
             </button>
             <button
               type="button"
@@ -215,7 +215,7 @@ export const CockpitHud: React.FC<Props> = ({
               }`}
               aria-label="Toggle Floodlight Beam"
             >
-              <Sun className="w-3.5 h-3.5" /> BEAM [F]
+              <Sun className="w-3.5 h-3.5" /> BEAM [S]
             </button>
             <button
               type="button"
@@ -224,7 +224,7 @@ export const CockpitHud: React.FC<Props> = ({
               className="dc-ghost-btn rounded-xl px-3 py-2 text-[10px] font-bold flex items-center gap-1.5 disabled:opacity-40"
               aria-label="Deploy Thermal Flare"
             >
-              <Flame className="w-3.5 h-3.5 text-brass" /> FLARE {hud.flares} [T]
+              <Flame className="w-3.5 h-3.5 text-brass" /> FLARE {hud.flares} [D]
             </button>
           </div>
 
@@ -239,7 +239,7 @@ export const CockpitHud: React.FC<Props> = ({
             <div className="text-[11px] uppercase tracking-[0.26em] text-brass">Dive Suspended</div>
             <h2 className="font-display text-2xl font-bold">{hud.sectorCode} — {hud.sectorName}</h2>
             <p className="text-[11px] text-ivory/75 leading-relaxed">
-              WASD/Arrows move • Drag mouse to steer • Space/Shift ascend &amp; descend • [R] Sonar • [C] Silent • [F] Beam • [T] Flare • [E] Interact
+              Arrows move &amp; steer • Drag mouse to look • Space/Shift ascend &amp; descend • [W] Sonar • [A] Silent • [S] Beam • [D] Flare • [E] Interact
             </p>
             <div className="flex justify-center gap-3 pt-1">
               <button type="button" onClick={onPause} className="dc-brass-btn rounded-full px-6 py-2 text-xs uppercase">Resume</button>

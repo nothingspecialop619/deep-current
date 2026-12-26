@@ -127,7 +127,7 @@ export const SECTORS: SectorSpec[] = [
     logTimestamp: 'DAY 17 • 22:04 UTC',
     logBody:
       'Every time we kill the deck lamps, the silhouettes stop circling the hull. Whoever painted our bright amber hulls for search-and-rescue never met what watches the light cone.',
-    missionBrief: 'Use [F] Low Beams & [C] Silent Running near hunters while tagging 2 Black Boxes.',
+    missionBrief: 'Use [S] Low Beams & [A] Silent Running near hunters while tagging 2 Black Boxes.',
   },
   {
     id: 3,
@@ -159,7 +159,7 @@ export const SECTORS: SectorSpec[] = [
     logTimestamp: 'DAY 19 • 11:42 UTC',
     logBody:
       'Stop using active sonar in this canyon! The Stalker has no eyes at all. It only wakes when our ring echoes off the basalt. Ping once, memorize the bearing, drift dark.',
-    missionBrief: 'Stalker hunts active sonar [R]! Ping sparingly and bring flare decoys [T].',
+    missionBrief: 'Stalker hunts active sonar [W]! Ping sparingly and bring flare decoys [D].',
   },
   {
     id: 4,
@@ -255,7 +255,7 @@ export const SECTORS: SectorSpec[] = [
     logTimestamp: 'DAY 28 • 00:07 UTC',
     logBody:
       'CROSS-REFERENCE COMPLETE. Hull serials recovered at 1,410m match vessels decommissioned in 1998, 2009, and 2019. Official reports listed all three as “storm losses.”',
-    missionBrief: 'Two acoustic Stalkers sweep this basin. Chain Flare decoys [T] to break locks.',
+    missionBrief: 'Two acoustic Stalkers sweep this basin. Chain Flare decoys [D] to break locks.',
   },
   {
     id: 7,

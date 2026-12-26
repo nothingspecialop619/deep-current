@@ -629,10 +629,10 @@ export class OceanEngine {
   private handleKeyDown = (e: KeyboardEvent): void => {
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
     this.keys.add(e.code);
-    if (e.code === 'KeyR') this.triggerSonar();
-    else if (e.code === 'KeyF') this.toggleLights();
-    else if (e.code === 'KeyC') this.toggleSilent();
-    else if (e.code === 'KeyT') this.launchFlare();
+    if (e.code === 'KeyW' || e.code === 'KeyR') this.triggerSonar();
+    else if (e.code === 'KeyA' || e.code === 'KeyC') this.toggleSilent();
+    else if (e.code === 'KeyS' || e.code === 'KeyF') this.toggleLights();
+    else if (e.code === 'KeyD' || e.code === 'KeyT') this.launchFlare();
     else if (e.code === 'KeyE') this.tryInteract();
     else if (e.code === 'KeyP' || e.code === 'Escape') this.togglePause();
   };
@@ -862,12 +862,12 @@ export class OceanEngine {
       }
     }
 
-    // Steering via keyboard or drag
-    if (this.keys.has('ArrowLeft')) this.yaw += 1.65 * dt;
-    if (this.keys.has('ArrowRight')) this.yaw -= 1.65 * dt;
+    // Movement strictly on Arrow Keys (WASD reserved for action tools!)
+    if (this.keys.has('ArrowLeft')) this.yaw += 1.85 * dt;
+    if (this.keys.has('ArrowRight')) this.yaw -= 1.85 * dt;
 
-    const fwdInput = (this.keys.has('KeyW') || this.keys.has('ArrowUp') ? 1 : 0) - (this.keys.has('KeyS') || this.keys.has('ArrowDown') ? 1 : 0) + this.touchMove.y;
-    const strafeInput = (this.keys.has('KeyD') ? 1 : 0) - (this.keys.has('KeyA') ? 1 : 0) + this.touchMove.x;
+    const fwdInput = (this.keys.has('ArrowUp') ? 1 : 0) - (this.keys.has('ArrowDown') ? 1 : 0) + this.touchMove.y;
+    const strafeInput = this.touchMove.x;
     const vertInput =
       (this.keys.has('Space') || this.keys.has('KeyQ') ? 1 : 0) -
       (this.keys.has('ShiftLeft') || this.keys.has('ShiftRight') || this.keys.has('KeyZ') ? 1 : 0) +
@@ -1047,7 +1047,7 @@ export class OceanEngine {
 
       if (distSub < 5.2 && this.hitCooldown <= 0 && p.attackCd <= 0) {
         p.attackCd = 2.0;
-        this.applyHullDamage(22 + Math.floor(this.sector.id * 1.2), 'HULL BREACH — DEPLOY FLARE [T]!');
+        this.applyHullDamage(22 + Math.floor(this.sector.id * 1.2), 'HULL BREACH — DEPLOY FLARE [D]!');
       }
     }
 
