@@ -25,6 +25,7 @@ export function App() {
 
   const [save, setSave] = useState<SaveStateV1>(() => loadSave());
   const [activeSector, setActiveSector] = useState<number | null>(null);
+  const [diveNonce, setDiveNonce] = useState(0);
   const [hud, setHud] = useState<HudSnapshot | null>(null);
   const [modal, setModal] = useState<ModalKind>('none');
   const [soundOn, setSoundOn] = useState(true);
@@ -45,6 +46,7 @@ export function App() {
       setModal('none');
       setLastResult(null);
       setActiveSector(sectorId);
+      setDiveNonce((n) => n + 1);
     },
     [save],
   );
@@ -84,7 +86,7 @@ export function App() {
       engineRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeSector]);
+  }, [activeSector, diveNonce]);
 
   const toggleSound = () => {
     setSoundOn((prev) => {

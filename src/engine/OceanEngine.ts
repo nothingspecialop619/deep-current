@@ -119,7 +119,13 @@ function createPredatorMesh(sector: SectorSpec): { group: THREE.Group; parts: TH
   const group = new THREE.Group();
   const parts: THREE.Object3D[] = [];
   const accent = new THREE.Color(sector.predatorColor);
-  const darkBody = new THREE.MeshStandardMaterial({ color: 0x0b161d, roughness: 0.72, metalness: 0.2 });
+  const darkBody = new THREE.MeshStandardMaterial({
+    color: 0x163844,
+    emissive: 0x0a222b,
+    emissiveIntensity: 0.55,
+    roughness: 0.58,
+    metalness: 0.25,
+  });
   const glowMat = new THREE.MeshStandardMaterial({
     color: accent,
     emissive: accent,
@@ -247,6 +253,7 @@ export class OceanEngine {
   private sonarSpike = 0;
   private sonarWave = 0; // 0..1 animation
   private hitCooldown = 0;
+  private graceTimer = 0;
   private hudTimer = 0;
   private statusBanner: string | null = null;
   private bannerTimer = 0;
@@ -320,6 +327,7 @@ export class OceanEngine {
     if (this.mode === 'dive') {
       this.subPos.set(0, terrainHeight(0, 0, this.sector.id) + 10, this.sector.arenaRadius * 0.62);
       this.yaw = 0; // Face -Z (into the arena)
+      this.graceTimer = 4.5;
       this.showBanner(`SECTOR ${this.sector.code} — ${this.sector.name.toUpperCase()}`, 3.6);
       oceanAudio.startAmbience(this.sector.depthStart);
     }
@@ -575,11 +583,11 @@ export class OceanEngine {
     this.beaconGroup.position.copy(this.beaconPos);
     this.scene.add(this.beaconGroup);
 
-    // Apex Predators (5 distinct 3D archetypes!)
+    // Apex Predators (5 distinct 3D archetypes!) — spawn strictly away from player south start!
     for (let i = 0; i < sec.predatorCount; i++) {
       const { group, parts } = createPredatorMesh(sec);
-      const ang = (i / Math.max(1, sec.predatorCount)) * Math.PI * 2 + 0.8;
-      const rad = sec.arenaRadius * 0.42;
+      const ang = -Math.PI * 0.5 + (i - (sec.predatorCount - 1) / 2) * 0.95;
+      const rad = sec.arenaRadius * 0.45;
       const py = 10 + (i % 2) * 5;
       group.position.set(Math.cos(ang) * rad, py, Math.sin(ang) * rad);
       this.scene.add(group);
@@ -837,6 +845,7 @@ export class OceanEngine {
     if (this.sonarCooldown > 0) this.sonarCooldown = Math.max(0, this.sonarCooldown - dt);
     if (this.sonarSpike > 0) this.sonarSpike = Math.max(0, this.sonarSpike - dt * 0.22);
     if (this.hitCooldown > 0) this.hitCooldown = Math.max(0, this.hitCooldown - dt);
+    if (this.graceTimer > 0) this.graceTimer = Math.max(0, this.graceTimer - dt);
     if (this.bannerTimer > 0) {
       this.bannerTimer -= dt;
       if (this.bannerTimer <= 0) this.statusBanner = null;
@@ -973,14 +982,17 @@ export class OceanEngine {
       }
 
       const prevState = p.state;
-      p.state = evaluatePredatorState({
-        archetype: this.sector.predatorArchetype,
-        distToSub: distSub,
-        subNoise: noise,
-        lightsHigh: this.lightsHigh,
-        sonarSpike: this.sonarSpike,
-        distToFlare: flareDist,
-      });
+      p.state =
+        this.graceTimer > 0
+          ? 'patrol'
+          : evaluatePredatorState({
+              archetype: this.sector.predatorArchetype,
+              distToSub: distSub,
+              subNoise: noise,
+              lightsHigh: this.lightsHigh,
+              sonarSpike: this.sonarSpike,
+              distToFlare: flareDist,
+            });
 
       if (p.state === 'chase' && prevState !== 'chase') {
         oceanAudio.playPredatorGroan();
